@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Bank</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="js.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <button class="close-menu" id="close-menu">&times;</button>
+      <div class="logo">
+        <span class="icon">🏦</span>
+        <h2>Bank-Ker</h2>
+      </div>
+      <nav>
+        <a href="#" class="active">🏠 Dashboard</a>
+        <a href="#">💼 Cards</a>
+        <a href="#">⚙️ Settings</a>
+        <a href="#" id="btn-ganti-akun">Ganti Akun</a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header>
+
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+
+        <div class="header-center">
+          <h2>Welcome back, John!</h2>
+          <p id="account-number">
+            9090 8080 1010 20202
+            <button id="copy-btn" onclick="copyAccountNumber()">📋</button>
+          </p>
+  </div>
+        <div class="profile">👤</div>
+      </header>
+
+      <section class="overview">
+        
+        <div class="balance">
+          <h4>Total Balance</h4>
+          <h1>$12,560.20</h1>
+          
+          <h4>transaction history</h4>
+          <div class="transaction">
+            <div class="item green">
+              <span>📍 Salary</span>
+              <small>April 10</small>
+              <strong>+ $1,500.00</strong>
+            </div>
+            <div class="item red">
+              <span>🛍️ Shopping</span>
+              <small>April 8</small>
+              <strong>- $88.20</strong>
+            </div>
+            <div class="item red">
+              <span>🏠 Rent</span>
+              <small>April 6</small>
+              <strong>- $1,200.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <h4>Layanan Cepat</h4>
+          <div class="action-buttons">
+
+            <div id="btn-mutasi" class="action-item">
+                  <span>📄</span>
+                  <h3>Mutasi Rekening</h3>
+            </div>
+
+            <div id="btn-tranfer-online" class="action-item">
+                  <span>💸</span>
+                  <h3>Transfer Online</h3>
+            </div>
+
+            <div id="btn-overbooking" class="action-item">
+                  <span>🔄</span>
+                  <h3>Transfer Overbooking</h3>
+            
+            </div>
+          </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mutasi Rekening -->>
+  <div id="mutasi-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="close-mutasi" class="modal-close">&times;</button>
+      
+      <h2>Mutasi Rekening</h2>
+
+      <div>
+        <P>Nomor Rekening :</P>
+        <P>Nama           :</P>
+        <P>Halaman        :</P>
+        <P>Jenis Transaksi:</P>
+        <P>Periode        :</P>
+       </div>
+      <div>
+        <search>
+          <h4>Filter Pencarian</h4>
+          <form>
+
+            <div>
+              <label>Dari Tanggal</label>
+              <input type="date" id="" required>
+            </div>
+            <div>
+              <label>Sampai Tanggal</label>
+              <input type="date" id="" required>
+            </div>
+            <div>
+              <label>Jenis Transaksi</label>
+              <section>
+                <option value="semua">Semua</option>
+                <option value="masuk">Masuk</option>
+                <option value="keluar">Keluar</option>
+              </section>
+            </div>
+            <button type="submit" class="button" >Cari</button>
+
+          </form>
+        </search>
+        <search>
+          <h4></h4>
+          <div>
+            <table>
+              <thead>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+              </thead>
+              <tbody>
+                <th>is1</th>
+                <th>is2</th>
+                <th>is3</th>
+                <th>is4</th>
+                <th>is5</th>
+                <th>is6</th>               
+              </tbody>
+            </table>
+            <p>Gunakan fitur "cari"</p>
+          </div>
+        </search>
+      </div>
+    
+    </div>
+  </div>
+
+  <!-- Tranfer Online -->
+  <div id="tranfer-online-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="close-tranfer-online" class="modal-close">&times;</button>
+      <h2>Tranfer Online</h2>
+
+      <form id="tranfer-online">
+        <div class="form-group">
+          <label for="bank-tujuan">Bank Tujuan</label>
+          <select id="bank-tujuan" name="bank-tujuan" required>
+            <option value="">Pilih Bank</option>
+            <option value="">Bank-Krut</option>
+            <option value="BCA">Bank Central Asia</option>
+            <option value="">Pilih Bank</option>
+            <option value="">Pilih Bank</option>
+            <option value="">Pilih Bank</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nomor Rekening</label>
+          <input type="number" id="norek-tujuan" name="norek-tujuan" placeholder="Masukan Nomor Tujuan" required>
+        </div>
+        <div class="form-group">
+          <label>Nominal Tranfer</label>
+          <input type="number" id="nominal-tranfer" name="nominal-tranfer" placeholder="Masukan Nominal Tranfer" required>
+        </div>
+        <div class="form-group">
+          <label for="keterangan-transfer">Keterangan (opsional)</label>
+          <input type="text" id="keterangan-transfer" name="keterangan-transfer" placeholder="Contoh: Bayar utang">
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-kirim" >Kirim</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- OverBooking-->>
+  <div id="overbooking-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="close-overbooking" class="modal-close">&times;</button>
+      <h2>Transfer Overbooking</h2>
+
+      <form id="form-transfer-overbooking">
+        <div class="form-group">
+          <label for="bank-tujuan">Bank Tujuan</label>
+          <input type="text" value="Bank-Ker (Sesama Bank-Ker)" disabled>
+        </div>
+        <div class="form-group">
+          <label>Nomor Rekening</label>
+          <input type="number" id="norek-tujuan" name="norek-tujuan" placeholder="Masukan Nomor Tujuan" required>
+        </div>
+        <div class="form-group">
+          <label>Nominal Tranfer</label>
+          <input type="number" id="nominal-tranfer" name="nominal-tranfer" placeholder="Masukan Nominal Tranfer" required>
+        </div>
+        <div class="form-group">
+          <label for="keterangan-transfer">Keterangan (opsional)</label>
+          <input type="text" id="keterangan-transfer" name="keterangan-transfer" placeholder="Contoh: Bayar utang">
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-kirim" >Kirim</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+  
+  <div id="login-modal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <button id="close-login-modal" class="modal-close">&times;</button>
+    <h2>Ganti Akun</h2>
+    <p>Masukkan username dan PIN Anda.</p>
+    
+    <form id="modalLoginForm">
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+      <div class="form-group">
+        <label for="pin">PIN:</label>
+        <input type="password" id="pin" name="pin" required>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn-kirim">Login</button>
+      </div>
+    </form>
+    <div id="modal-message" style="margin-top: 1rem; text-align: center;"></div>
+  </div>
+</div>
+
+</body>
+</html>

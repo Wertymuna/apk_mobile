@@ -1,0 +1,690 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #dadbdc;  
+  color: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  width: 100vw;
+}
+
+.container {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1e293b;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #1e293b;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h2 {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  background-color: #0f172a;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#account-number {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #f1f5f9;
+}
+
+#copy-btn {
+  background: #1e293b;   /* Warna background tombol */
+  border: none;          /* Hilangkan border default */
+  padding: 3px 6px;      /* Ukuran tombol (jarak dalam) */
+  border-radius: 4px;    /* Biar sudutnya melengkung */
+  color: white;          /* Warna ikon/text di dalam tombol */
+  cursor: pointer;       /* Kursor jadi "hand" saat diarahkan */
+  font-size: 12px;       /* Ukuran font kecil biar elegan */
+}
+
+
+.profile {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: #1e293b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+}
+
+/* Overview Section */
+.overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.balance {
+  background-color: #1e293b;
+  padding: 1.5rem;
+  border-radius: 15px;
+}
+
+.balance h4 {
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.balance h1 {
+  color: #f8fafc;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.transaction .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f172a;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.transaction .item span {
+  flex: 1;
+}
+
+.transaction .item small {
+  flex: 1;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.transaction .item strong {
+  flex: 1;
+  text-align: right;
+}
+
+.item.green strong {
+  color: #22c55e;
+}
+
+.item.red strong {
+  color: #ef4444;
+}
+
+/*quick action / layanan cepat*/
+.quick-actions {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.quick-actions h4 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #333;
+}
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: space-between;
+}
+.action-item {
+  background-color: #f4f7fa;
+  border: 1px solid #18b11d;
+  border-radius: 10px;
+  padding: 15px;
+  flex-grow: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.action-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+.action-item span {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+.action-item h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* === CSS UNTUK MODAL (POP-UP) === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  /* Gunakan style yang sama dengan kotak dashboard */
+  background-color: #1e293b; 
+  color: #f8fafc; 
+  padding: 2rem;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  /* Animasi sederhana */
+  transform: translateY(-20px);
+  opacity: 0;
+  animation: modal-fade-in 0.3s forwards;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.8rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.modal-close:hover {
+  color: #f8fafc;
+}
+
+/* Kelas utility untuk menyembunyikan modal */
+.hidden {
+  display: none;
+  opacity: 0;
+}
+
+/* Animasi saat modal muncul */
+@keyframes modal-fade-in {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/*form pop up*/
+/* Wadah untuk setiap input + label */
+.form-group {
+  margin-bottom: 1rem; /* Jarak antar input */
+}
+
+/* Style untuk label (Bank Tujuan, No Rek, dll) */
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #cbd5e1; /* Warna abu-abu terang */
+}
+
+/* Style untuk kotak input (text, number) dan dropdown (select) */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: #f8fafc; /* Teks input jadi putih */
+  background-color: #0f172a; /* Latar input jadi gelap */
+  border: 1px solid #334155; /* Garis batas abu-abu */
+  border-radius: 8px;
+  box-sizing: border-box; /* Penting agar padding tidak merusak lebar */
+}
+
+/* Style khusus untuk placeholder (teks abu-abu di dalam input) */
+.form-group input::placeholder {
+  color: #64748b;
+}
+
+/* Style untuk tombol "Kirim" */
+.btn-kirim {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+  background-color: #3b82f6; /* Warna biru */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 1rem; /* Jarak dari input terakhir */
+}
+
+.btn-kirim:hover {
+  background-color: #2563eb; /* Warna biru lebih gelap saat disentuh */
+}
+
+/* Tombol hamburger (sembunyi di desktop) */
+.menu-toggle {
+    display: none; /* Sembunyi di desktop */
+    background: none;
+    border: none;
+    color: #f1f5f9;
+    font-size: 1.8rem;
+    cursor: pointer;
+    order: -1; /* Pindahkan ke paling kiri header */
+}
+
+/* Tombol close di dalam sidebar (sembunyi di desktop) */
+.sidebar .close-menu {
+    display: none; /* Sembunyi di desktop */
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #f1f5f9;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Animasi untuk sidebar */
+@keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+}
+
+/* ======================================= */
+/* === Mulai Style untuk Mobile === */
+/* ======================================= */
+@media (max-width: 768px) {
+
+  /* 1. Sembunyikan sidebar */
+  .sidebar {
+    display: none;
+  }
+
+  /* 2. Buat container jadi full-width */
+  .container {
+    width: 100%; 
+    border-radius: 0;
+    display: block; 
+  }
+
+  .main {
+    padding: 1rem;
+    /* Paksa .main agar setinggi layar penuh */
+    height: 100vh; 
+    /* Susun header, .overview secara vertikal */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 3. Ubah susunan konten */
+  .overview {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Jarak antara 'Layanan' dan 'Saldo' */
+    /* Kunci: .overview mengisi sisa tinggi layar & sembunyikan luapan */
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .quick-actions {
+    order: 1; /* Tampil pertama */
+    margin-top: 0; 
+    flex-shrink: 1; /* Izinkan untuk menyusut */
+  }
+
+  .balance {
+    order: 2; /* Tampil kedua */
+    flex-shrink: 1; /* Izinkan untuk menyusut */
+    /* Ini akan membuat box 'balance' bisa scroll internal */
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 4. MENGECILKAN 'Layanan Cepat' (Sesuai permintaan) */
+  .quick-actions {
+    padding: 1rem; /* Kurangi padding box putih */
+  }
+  
+  .quick-actions h4 {
+    margin-top: 0;
+    margin-bottom: 1rem; /* Kurangi jarak judul */
+    font-size: 1rem; /* Kecilkan font judul */
+  }
+  
+  .action-buttons {
+    gap: 10px; /* Kurangi jarak antar tombol */
+  }
+
+  .action-item {
+    padding: 10px; /* Kurangi padding tombol */
+  
+  }
+  
+  .action-item h3 {
+    font-size: 0.8rem; /* Kecilkan font tombol */
+    margin: 0;
+  }
+
+  .action-item span {
+    font-size: 1.5rem; /* Kecilkan ikon */
+    margin-bottom: 5px;
+  }
+
+  /* 5. MENGECILKAN 'Saldo & Histori' agar muat */
+  .balance {
+    padding: 1rem; /* Kurangi padding box */
+  }
+  
+  .balance h4 {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+  }
+  
+  .balance h1 {
+    font-size: 1.5rem; /* Kecilkan font saldo */
+    margin-bottom: 1rem;
+  }
+  
+  .transaction {
+    /* Kompromi: Histori transaksi bisa di-scroll internal */
+    overflow-y: auto; 
+    flex: 1; /* Mengisi sisa ruang di dalam box 'balance' */
+  }
+  
+  .transaction .item {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .transaction .item small {
+    font-size: 0.8rem;
+  }
+  /* 6. Sesuaikan header */
+  header h2 {
+    font-size: 1.2rem; 
+  }
+
+    /***/
+
+  /* Tampilkan tombol menu di mobile */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Posisikan judul h2 di tengah (karena ada tombol menu) */
+  header h2 {
+    flex: 1;
+    text-align: center;
+    margin-left: 0; /* Hapus margin lama jika ada */
+  }
+
+  /* GAYA SAAT SIDEBAR MUNCUL DI MOBILE */
+  .sidebar.show-mobile {
+    /* Paksa tampil */
+    display: flex; 
+    /* Tampilkan tombol close HANYA saat sidebar-nya muncul */
+    .sidebar.show-mobile .close-menu {
+        display: block;
+    }
+    
+    /* Tampilkan di atas segalanya */
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 220px; /* Lebar sama seperti desktop */
+    z-index: 2000;
+    
+    /* Animasi slide-in */
+    animation: slide-in 0.3s forwards;
+  }
+  
+  /* Tampilkan tombol close di sidebar mobile */
+  .sidebar.show-mobile .close-menu {
+      display: block;
+  }
+
+}
+
+/* ======================================= */
+/* === Overlay untuk Sidebar Mobile === */
+/* ======================================= */
+
+/* Kita perlu ini agar bisa menempelkan overlay ke .main */
+.main {
+    position: relative;
+}
+
+/* Ini adalah lapisan redupnya */
+.main::before {
+    content: ""; /* Wajib ada */
+    position: fixed; /* Menutupi seluruh layar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Hitam transparan 50% */
+    
+    /* Posisikan di BAWAH sidebar (sidebar kita 2000) */
+    z-index: 1999; 
+    
+    /* Sembunyikan saat normal */
+    opacity: 0;
+    pointer-events: none; /* Tidak bisa diklik saat tersembunyi */
+    transition: opacity 0.3s ease;
+}
+
+/* Ini adalah KUNCInya:
+   Saat <body> punya kelas "sidebar-open",
+   tampilkan lapisan redup .main::before
+*/
+body.sidebar-open .main::before {
+    opacity: 1; /* Tampilkan */
+    pointer-events: auto; /* Biarkan bisa diklik (untuk menutup) */
+}
+
+
+/* ======================================= */
+/* === MODIFIKASI MUTASI FULL SCREEN === */
+/* ======================================= */
+
+#mutasi-modal .modal-content {
+    /* Ini yang membuat modal full screen */
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    
+    display: flex;
+    flex-direction: column;
+    
+    background-color: #0f172a; /* Warna latar belakang modal */
+}
+
+/* Styling umum untuk elemen form di modal mutasi */
+#mutasi-modal .form-group label {
+    color: #94a3b8; /* Warna label form */
+    font-size: 0.9rem;
+}
+
+#mutasi-modal .form-group input,
+#mutasi-modal .form-group select {
+    background-color: #1e293b; /* Warna input/select */
+    color: #f8fafc;
+    border: 1px solid #334155;
+    padding: 0.8rem;
+    border-radius: 8px;
+    width: 100%;
+}
+
+#mutasi-modal .btn-kirim {
+    background-color: #3b82f6; /* Warna tombol Cari */
+    color: #f8fafc;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+#mutasi-modal .btn-kirim:hover {
+    background-color: #2563eb;
+}
+
+/* Styling Tabel Hasil (jika belum ada) */
+.mutasi-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #1e293b;
+    border-radius: 8px;
+    overflow: hidden; /* Penting untuk border-radius pada tabel */
+    color: #f8fafc; /* Warna teks di tabel */
+}
+
+.mutasi-data-table th, 
+.mutasi-data-table td {
+    padding: 10px;
+    border-bottom: 1px solid #334155; /* Garis antar baris */
+}
+
+.mutasi-data-table thead th {
+    background-color: #0f172a; /* Warna header tabel */
+    color: #f8fafc;
+    text-align: left;
+}
+
+/* Untuk kasus di mana Anda ingin menengahkan header tabel */
+.mutasi-data-table th:nth-child(3), /* Debet */
+.mutasi-data-table th:nth-child(4), /* Kredit */
+.mutasi-data-table th:nth-child(5) { /* Saldo Akhir */
+    text-align: right;
+}
+
+.mutasi-data-table td:nth-child(3), /* Debet */
+.mutasi-data-table td:nth-child(4), /* Kredit */
+.mutasi-data-table td:nth-child(5) { /* Saldo Akhir */
+    text-align: right;
+}
+
+/* Warna untuk nominal Debet dan Kredit */
+.mutasi-data-table .debet-amount {
+    color: #ef4444; /* Merah */
+    font-weight: 600;
+}
+.mutasi-data-table .kredit-amount {
+    color: #22c55e; /* Hijau */
+    font-weight: 600;
+}
+
+/* Media query untuk mobile - memastikan tampilan tetap responsif */
+@media (max-width: 768px) {
+    #mutasi-modal .modal-content {
+        /* Di mobile, kadang ada masalah dengan vh, jadi pastikan height 100% */
+        height: 100vh; 
+        width: 100vw;
+    }
+
+    #mutasi-modal header {
+        padding: 0.8rem 1rem;
+    }
+
+    #mutasi-modal .modal-close {
+        font-size: 20px;
+        margin-right: 0.8rem;
+    }
+
+    #mutasi-modal h2 {
+        font-size: 1.2rem;
+    }
+    
+    .mutasi-body-content {
+        padding: 1rem;
+    }
+
+    .filter-pencarian form {
+        flex-direction: column; /* Ubah layout filter jadi kolom di mobile */
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .filter-pencarian .form-group,
+    .filter-pencarian .btn-kirim {
+        flex: none; /* Batalkan flex grow */
+        width: 100%; /* Ambil lebar penuh */
+    }
+}

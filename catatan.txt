@@ -1,0 +1,190 @@
+Langkah 1: Buat Database (DB)
+
+Ini adalah fondasi Anda. Putuskan mau pakai apa (MySQL atau PostgreSQL adalah standar yang bagus).
+
+Rancang tabel-tabelnya. Minimal Anda butuh:
+
+Tabel rekening (kolom: no_rekening, nama_pemilik, pin_hash, saldo)
+
+Tabel transaksi (kolom: id_transaksi, tanggal, tipe, jumlah, rekening_sumber, rekening_tujuan)
+
+Langkah 2: Buat Service (Backend/API)
+
+Ini adalah "otak" yang menghubungkan DB Anda ke tampilan.
+
+Pilih teknologinya (misalnya Node.js dengan Express karena Anda sudah familiar dengan JavaScript,
+atau PHP Laravel, atau Python Django/Flask).
+
+Buat "endpoints" (fungsi-fungsi API) yang akan "berbicara" dengan DB Anda di Langkah 1.
+
+GET /api/saldo/:nomor -> (Fungsi ini akan SELECT saldo FROM rekening WHERE no_rekening = ...)
+
+GET /api/histori/:nomor -> (Fungsi ini akan SELECT * FROM transaksi WHERE rekening_sumber = ...)
+
+POST /api/transfer -> (Fungsi ini akan UPDATE rekening SET saldo = ... dan INSERT INTO transaksi ...)
+
+Langkah 3: Buat Mobile/Web (Frontend)
+
+Ini adalah bagian yang sama dengan tugas kuliah Anda.
+
+Buat file HTML, CSS, dan JavaScript Anda.
+
+Gunakan JavaScript fetch untuk memanggil API yang baru saja Anda buat sendiri di Langkah 2
+(misalnya, memanggil GET http://localhost:3000/api/saldo/12345).
+
+///////////////////////////////////////////////
+
+
+Tentu, mari kita rangkum semua rencana Anda dari awal sampai akhir.
+
+Ini adalah Rangkuman Proyek Latihan Full-Stack Bank Anda, yang akan dijalankan 100% di 
+laptop Anda (lokal).
+
+1. Tujuan Proyek
+Membuat simulasi aplikasi perbankan full-stack yang terdiri dari 3 lapisan utama 
+(Frontend, Middleware, Backend) yang berjalan bersamaan di laptop Anda, 
+di-desain berdasarkan arsitektur yang Anda berikan.
+
+2. Komponen & Teknologi
+Anda akan membangun 4 komponen terpisah:
+
+Frontend (Mobile/Web): Tampilan aplikasi yang dilihat pengguna.
+
+Teknologi: HTML, CSS, JavaScript.
+
+Middleware (Perantara): Jembatan yang menerima permintaan dari Frontend dan meneruskannya ke Backend.
+
+Teknologi: Python (menggunakan framework seperti Flask atau FastAPI).
+
+Backend (Service): Otak utama aplikasi yang berisi logika bisnis dan terhubung ke database.
+
+Teknologi: PHP (bisa menggunakan framework seperti Laravel atau PHP native).
+
+Database (DB): Tempat penyimpanan data.
+
+Teknologi: MySQL.
+
+3. Alur Kerja Lokal (Cara Menjalankannya)
+Setiap komponen akan berjalan di "port"-nya sendiri di localhost.
+
+Frontend (HTML/JS): Berjalan di browser Anda (misalnya di http://localhost:5500 jika 
+pakai VS Code Live Server).
+
+Middleware (Python): Berjalan di terminal Anda (misalnya di http://localhost:8000).
+
+Backend (PHP): Berjalan di server XAMPP/Laragon (misalnya di http://localhost:8080 atau
+http://localhost/proyek-bank/).
+
+Database (MySQL): Berjalan di latar belakang (di port 3306).
+
+4. Aturan Komunikasi (Penting!)
+Agar simulasinya benar, Anda harus mengikuti aturan "rantai komando" ini:
+
+Frontend (JS) -> HANYA boleh berbicara/memanggil fetch ke -> Middleware (Python).
+
+Middleware (Python) -> HANYA boleh berbicara/memanggil fetch ke -> Backend (PHP).
+
+Backend (PHP) -> HANYA boleh berbicara/query ke -> Database (MySQL).
+
+Frontend Anda "tidak boleh tahu" ada PHP atau MySQL. Ia hanya tahu cara memesan "menu" dari 
+Middleware Python.
+
+5. Langkah-Langkah Pengerjaan
+Ini adalah urutan kerja yang paling logis untuk membangun proyek Anda dari nol.
+
+Langkah 1: Buat Database (DB) - Fondasi
+
+Instal XAMPP atau Laragon (ini sudah termasuk MySQL).
+
+Buka phpMyAdmin (termasuk di XAMPP).
+
+Buat database baru, misalnya db_bank_latihan.
+
+Buat 2 tabel utama di dalamnya:
+
+Tabel rekening (kolom: no_rekening, nama_pemilik, pin_hash, saldo)
+
+Tabel transaksi (kolom: id_transaksi, tanggal, tipe_transaksi, jumlah, rekening_sumber, rekening_tujuan)
+
+Langkah 2: Buat Backend (Service) - Otak
+
+Buat folder proyek PHP Anda (di dalam htdocs jika pakai XAMPP).
+
+Buat file-file PHP yang bertindak sebagai API.
+
+Tugas Utama: Membuat fungsi PHP untuk terhubung ke MySQL (Langkah 1) dan melakukan:
+
+get_saldo.php (Melakukan SELECT saldo FROM rekening...)
+
+get_histori.php (Melakukan SELECT * FROM transaksi...)
+
+post_transfer.php (Melakukan UPDATE rekening SET saldo = ... dan INSERT INTO transaksi...)
+
+Uji coba API ini langsung dari browser Anda untuk memastikan API-nya berfungsi.
+
+Langkah 3: Buat Middleware (Perantara) - Jembatan
+
+Instal Python dan framework Flask (pip install flask).
+
+Buat file Python (misal app.py).
+
+Buat "endpoints" (rute) di Flask.
+
+Tugas Utama: Menerima permintaan dari Frontend, lalu menggunakan library Python (seperti requests)
+untuk memanggil/meneruskan permintaan itu ke API Backend PHP Anda (Langkah 2).
+
+Jalankan server Python ini dari terminal (python app.py).
+
+Langkah 4: Buat Frontend (Mobile/Web) - Tampilan
+
+Ini adalah bagian terakhir dan yang paling mudah dilihat.
+
+Buat file index.html, style.css, dan script.js.
+
+Buat tombol-tombol ("Lihat Saldo", "Transfer").
+
+Tugas Utama: Saat tombol diklik, JavaScript Anda (di script.js) akan menggunakan fetch untuk
+memanggil API Middleware Python Anda (Langkah 3).
+
+Ambil data JSON yang dikembalikan oleh Middleware, lalu tampilkan hasilnya di halaman HTML Anda.
+
+Ringkasan Alur Penuh (Contoh: "Lihat Saldo")
+User klik tombol "Cek Saldo" di index.html.
+
+Frontend (JS) mengirim fetch ke http://localhost:8000/api/saldo/123.
+
+Middleware (Python) di port 8000 menerima permintaan.
+
+Middleware (Python) memanggil requests.get('http://localhost/proyek-bank/get_saldo.php?no=123').
+
+Backend (PHP) menerima panggilan, lalu query ke MySQL (port 3306).
+
+MySQL mengembalikan data saldo ke PHP.
+
+Backend (PHP) mengembalikan data saldo (sebagai JSON) ke Middleware.
+
+Middleware (Python) menerima JSON itu dan meneruskannya (mengembalikannya) ke Frontend.
+
+Frontend (JS) menerima JSON dan menampilkan saldo ke layar.
+
+Silakan catat rangkuman ini. Ini adalah rencana proyek yang solid.
+
+//////
+
+isi mutasi
+1.  Tanggal Transaksi: Kapan transaksi tersebut terjadi.
+
+2.  Keterangan Transaksi: Detail mengenai transaksi tersebut (misalnya, transfer masuk, transfer keluar,
+    penarikan ATM, pembayaran, biaya administrasi, bunga, dll.).
+
+3.  Tipe Transaksi (Debet/Kredit):
+
+4.  Debet (D): Menunjukkan pengurangan saldo (uang keluar), seperti penarikan, transfer keluar,
+    atau biaya administrasi.
+
+    Kredit (K): Menunjukkan penambahan saldo (uang masuk), seperti transfer masuk atau setoran tunai.
+
+5.  Nominal/Jumlah Transaksi: Besarnya uang yang masuk atau keluar.
+
+6.  Saldo Akhir/Saldo Setelah Transaksi: Jumlah uang yang tersisa di rekening Anda setelah transaksi
+    tersebut dilakukan.
